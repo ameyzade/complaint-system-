@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Issue Reporting Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏙️ City Issue Reporting Platform</h1>
+                <p class="subtitle">Report and track city infrastructure issues</p>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="report">Report Issue</button>
+                <button class="nav-btn" data-tab="track">Track Complaints</button>
+                <button class="nav-btn" data-tab="stats">Statistics</button>
+            </nav>
+        </header>
+
+        <!-- Report Issue Section -->
+        <section id="report-section" class="content-section active">
+            <div class="form-container">
+                <h2>Report a City Issue</h2>
+                <form id="complaintForm">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <h3>Your Information</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="phone">Phone Number (Optional)</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue Details -->
+                    <div class="form-group">
+                        <h3>Issue Details</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="title">Issue Title *</label>
+                                <input type="text" id="title" name="title" required placeholder="Brief description of the issue">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="Pothole">Pothole</option>
+                                    <option value="Garbage">Garbage</option>
+                                    <option value="Street Light">Street Light</option>
+                                    <option value="Water Leakage">Water Leakage</option>
+                                    <option value="Road Damage">Road Damage</option>
+                                    <option value="Illegal Dumping">Illegal Dumping</option>
+                                    <option value="Stray Animals">Stray Animals</option>
+                                    <option value="Drainage Problem">Drainage Problem</option>
+                                    <option value="Noise Pollution">Noise Pollution</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="priority">Priority Level</label>
+                                <select id="priority" name="priority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="description">Detailed Description *</label>
+                                <textarea id="description" name="description" required rows="4" placeholder="Provide detailed information about the issue..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Details -->
+                    <div class="form-group">
+                        <h3>Location Details</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="address">Address *</label>
+                                <input type="text" id="address" name="address" required placeholder="Complete address of the issue location">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="latitude">Latitude (Optional)</label>
+                                <input type="number" id="latitude" name="latitude" step="0.000001" placeholder="e.g., 40.7128">
+                            </div>
+                            <div class="form-field">
+                                <label for="longitude">Longitude (Optional)</label>
+                                <input type="number" id="longitude" name="longitude" step="0.000001" placeholder="e.g., -74.0060">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <p>✓ Complaint registered successfully!</p>
+                    <p><strong>Complaint ID:</strong> <span id="complaintId"></span></p>
+                    <p>You can track your complaint using this ID. Check your email for updates.</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message" style="display: none;">
+                    <p id="errorText"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Complaints Section -->
+        <section id="track-section" class="content-section">
+            <div class="track-container">
+                <h2>Track Your Complaints</h2>
+                
+                <!-- Search and Filter -->
+                <div class="filter-area">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search by Complaint ID or Email...">
+                        <button class="btn btn-search">Search</button>
+                    </div>
+                    <div class="filter-options">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Registered">Registered</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Pothole">Pothole</option>
+                            <option value="Garbage">Garbage</option>
+                            <option value="Street Light">Street Light</option>
+                            <option value="Water Leakage">Water Leakage</option>
+                            <option value="Road Damage">Road Damage</option>
+                            <option value="Illegal Dumping">Illegal Dumping</option>
+                            <option value="Stray Animals">Stray Animals</option>
+                            <option value="Drainage Problem">Drainage Problem</option>
+                            <option value="Noise Pollution">Noise Pollution</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Complaints List -->
+                <div id="complaintsList" class="complaints-list">
+                    <p class="placeholder">Enter search criteria to find complaints</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="stats-section" class="content-section">
+            <div class="stats-container">
+                <h2>System Statistics</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Complaints</h3>
+                        <p class="stat-number" id="totalComplaints">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Resolved</h3>
+                        <p class="stat-number" id="resolvedCount">0</p>
+                        <p class="stat-percentage" id="resolvedPercent">0%</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <p class="stat-number" id="inProgressCount">0</p>
+                        <p class="stat-percentage" id="inProgressPercent">0%</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Review</h3>
+                        <p class="stat-number" id="pendingCount">0</p>
+                        <p class="stat-percentage" id="pendingPercent">0%</p>
+                    </div>
+                </div>
+
+                <!-- Status Breakdown -->
+                <div class="breakdown-section">
+                    <div class="breakdown-box">
+                        <h3>Issues by Status</h3>
+                        <div id="statusBreakdown" class="breakdown-list"></div>
+                    </div>
+
+                    <div class="breakdown-box">
+                        <h3>Issues by Category</h3>
+                        <div id="categoryBreakdown" class="breakdown-list"></div>
+                    </div>
+
+                    <div class="breakdown-box">
+                        <h3>Issues by Priority</h3>
+                        <div id="priorityBreakdown" class="breakdown-list"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="refreshStats">Refresh Statistics</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Complaint Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="complaintDetail"></div>
+        </div>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
